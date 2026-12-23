@@ -1,0 +1,15 @@
+AI 交互记录：按时间顺序保存与 AI 的提问、关键回答和采纳/否定的决定。
+
+## 2026-12-23 开工准备
+
+- 要求 AI 读取 README 与 Notebook 数据说明、第 1 小题，只做项目骨架准备（git init、.gitignore、outputs/reports/notes 目录、过程记录文件、README 追加四节），不开始第 2 小题、不改 Notebook、data/ 只读。
+- 实际执行：git init；新建 .gitignore（忽略 data/、.ipynb_checkpoints/、__pycache__/、*.pyc、.DS_Store）；创建 outputs/、reports/、notes/；新建三份过程记录；README.md 末尾追加「文件入口 / 数据来源 / 运行方法 / 本人主要工作」四节。
+- 解释器确认：/Users/xuanxuan/Desktop/经济金融机器学习/.venv/bin/python 可用（polars 2.0.0、openpyxl 3.1.5、matplotlib 3.11.2）。
+
+## 2026-12-23 项目规则与规则验证
+
+- 要求 AI 依据 Notebook 第 1 小题在根目录编写 CODEBUDDY.md（目录与路径 / 数据规则 / 执行规则 / 检查规则 / 记录与迭代 五部分），并把 README「本人主要工作」改为计划口径（开头注明"以下为计划，全部完成后据实更新"）。
+- 采纳：CODEBUDDY.md 五部分规则；README 计划口径改写。未改 Notebook、未动 data/。
+- 按 CODEBUDDY.md 做规则验证：要求 AI 先复述四项——目录分工、能写什么/不能做什么、每步输出要求、记录写在哪——确认理解后再开始后续小题。
+- 规则复述结论（AI 作答）：见本次对话回复；与规则文件一致，未发现冲突。
+- 本轮执行：更新 notes/ai-log.md；提交 commit「chore: 初始化第一题项目结构与规则」；确认 data/ 未被跟踪；创建私有 GitHub 仓库 econ-ml-hw1-firm-analysis 并 push。

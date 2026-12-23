@@ -1,0 +1,6 @@
+# 课程数据留在本地，不上传
+data/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
