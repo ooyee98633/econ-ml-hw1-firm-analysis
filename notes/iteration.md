@@ -58,3 +58,10 @@
 - 匹配上年记录数不能直接用 `prev_revenue` 是否为空代替：有 121 条记录上年记录存在但上年营收本身缺失（3852 条匹配中 3731 条非空），需加 `_prev_found` 标记列区分，否则把 3731 误读成匹配数。
 - `pl.when(条件).then(表达式).otherwise(pl.lit(None, dtype=pl.Float64))` 可同时处理条件列为空与条件为假；分子为空时除法结果自动为空，无需额外判空。
 - 指标不做四舍五入，保持原始浮点精度；读回 CSV 用 `.equals()` 验证无损。
+
+## 第 5 小题第一步（2026-12-25）
+
+- 由于 `firm_year` 已丢掉属性匹配标记，统计时用 `profile_clean` 的 `(firm_id, report_year)` 键集左连接出 `_attr_exists`，才能区分“未匹配到属性”和“已匹配但 industry 为空”；只用 `industry.is_null()` 会把两者合并成 182。
+- 未匹配登记信息用 `firm_name.is_null()` 判定（先断言登记表 `firm_name`/`firm_id` 无缺失且唯一）；`exit_date` 为空包含未退出企业 949 条，绝不能拿来判断未匹配。
+- 三个属性字段中仅 industry 可能为空，用 `assert` 固定“已匹配但字段为空 = 已匹配且 industry 空”，并核对每组 `未匹配 + 已匹配空 = 行业缺失`，防止以后数据变动造成统计口径悄悄漂移。
+- 表中加“核对差额”列并断言为 0，让缺失分解可一眼复核；display 时 `pl.Config(tbl_cols=20, tbl_width_chars=260)` 避免宽表换行。
