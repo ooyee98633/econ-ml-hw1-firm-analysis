@@ -89,3 +89,13 @@
 - 已匹配属性 4967 条，其中属性字段为空 124 条（全部为 `industry`，`district` 与 `enterprise_type` 各 0）；连接后为空总数 `industry` 182、`district` 58、`enterprise_type` 58。
 - 用标准库 `csv` 重建属性表 `(firm_id, report_year)` 字典逐行比对：行数、企业数、未匹配 58、字段空 124、已匹配属性值对应一致（0 处不一致），财报字段与 `financial_clean.csv` 逐值一致。
 - 结论：左连接未增减财报，未匹配与字段为空已分开统计。
+
+## 第 4 小题　计算四项经营指标（2026-12-24）
+
+- 核对对象：`outputs/firm_year_metrics.csv` 与 Notebook `q1-metrics-code` 输出。
+- 核对结果：5025 行 × 13 列；含 6 个基础财务字段（revenue、net_profit、assets、liabilities、equity、employees）与 4 项指标；基础字段与 `firm_year.csv` 逐值一致。
+- 有效记录数：利润率 4707（缺 318）、资产负债率 4960（缺 65）、人均营业收入 4799（缺 226）、同比 3572（缺 1453）。
+- 有效条件逐条核对：利润率仅在 revenue>0 且 net_profit 非空时有值；资产负债率在 assets>0 且 liabilities 非空时有值；人均营收在 employees>0 且 revenue 非空时有值；同比在存在同企业 report_year-1 记录、上年营收>0 且本年营收非空时有值。
+- 同比邻年核对：匹配到 report_year-1 记录 3852 条；无相邻上一年度 1173 条（2019 年 753 条、2020—2024 年 420 条）；其中 173 条若误用文件上一行代替上年营收会算错，实际结果已用键匹配避免。
+- 独立复算：标准库 csv 逐行按公式计算，18038 个非空值与结果表误差为 0、缺失位置一致；2019 年同比全为空。
+- 结论：四项指标计算条件、缺失处理与小数口径均符合题面。
