@@ -65,3 +65,11 @@
 - 未匹配登记信息用 `firm_name.is_null()` 判定（先断言登记表 `firm_name`/`firm_id` 无缺失且唯一）；`exit_date` 为空包含未退出企业 949 条，绝不能拿来判断未匹配。
 - 三个属性字段中仅 industry 可能为空，用 `assert` 固定“已匹配但字段为空 = 已匹配且 industry 空”，并核对每组 `未匹配 + 已匹配空 = 行业缺失`，防止以后数据变动造成统计口径悄悄漂移。
 - 表中加“核对差额”列并断言为 0，让缺失分解可一眼复核；display 时 `pl.Config(tbl_cols=20, tbl_width_chars=260)` 避免宽表换行。
+
+## 第 5 小题第二步（2026-12-25）
+
+- polars 的 `quantile` 默认 `interpolation="nearest"`，与题面要求的线性插值不同：营收 P99 默认值 49480.32、linear 为 49504.74。统计与作图统一显式写 `interpolation="linear"`，避免四分位数/分位点口径不一致。
+- matplotlib 3.11 中 `plt.boxplot(..., vert=False)` 已弃用，改 `orientation="horizontal"` 消除 DeprecationWarning。
+- 营收极端右偏，直方图若全量入图主体被压成一根柱；改为截断至 P99 并在图中标注“截至 P99=…，N 条更大值未画入”，箱形图保留全部离群点，两张图互补且不误导。
+- nbconvert 中 `plt.show()` 未必有输出：保存 PNG 后用 `IPython.display.Image` 显示，确保 4 张图都嵌入 Notebook 输出。
+- 中文标题/标签需设置 `font.sans-serif=["PingFang SC", ...]` 与 `axes.unicode_minus=False`。
