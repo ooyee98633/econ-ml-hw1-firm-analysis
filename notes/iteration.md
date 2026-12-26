@@ -120,3 +120,10 @@
 
 - 用 venv 的 `jupyter` 启动时，子命令 `jupyter-nbconvert` 不在 venv 而落到 anaconda，内核 `python3` 的 `argv: ["python", ...]` 会按 PATH 解析成缺 polars 的解释器，直接 `ModuleNotFoundError: No module named 'polars'`；解决办法是给 `python3` 内核配绝对路径 `argv`（`JUPYTER_PATH=/tmp/py3_kernel`），仍以 `--ExecutePreprocessor.kernel_name=python3` 执行。
 - 重启内核全量重跑不会改变图（5 张 PNG md5 一致），唯一会变的是 stderr 警告里的 kernel PID 临时路径；核对重跑结果时可忽略该噪声，其余任何输出变化才值得追查。
+
+## 制作 HTML 报告（2026-12-26）
+
+- 长文本不要手打转录：报告的四个问题正文是从 `q1-report-response` 解析后注入手写模板的（`**x**`→`<strong>`），再以「去标签去空白后逐字比对」收口；改写式转录最易在长句里漏字或改数。
+- 数字审计做成一次脚本：把报告中所有数字串抽出，逐个到「全部代码输出 + 全部 markdown」语料里查；既拦住了手误，也发现并删掉了自行换算的派生数字（44.47%），保证「报告里的每个数都能在输出里找到」。
+- 手写报告用相对路径 `assets/*.png`，图片复制后比对 md5；无外链即无字体/脚本/图标请求，离线可直接打开。
+- 无头 Chrome 截图需加 `--user-data-dir=/tmp/chrome-prof --no-sandbox` 才出图；`--window-size=420` 会被最小窗口宽度截断，验证窄屏用 560 宽更可靠；锚点链接在截图模式下不滚动，改为整页长截图 + PIL 分段裁切逐段检查。

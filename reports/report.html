@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一题　企业经营分析｜经济金融机器学习·个人综合作业｜陈炫烨 23345004</title>
+<style>
+  :root{
+    --bg:#f3f1ea;
+    --card:#fffdf9;
+    --ink:#1b2430;
+    --ink-2:#3d4854;
+    --muted:#6a7480;
+    --line:#e3ddd0;
+    --accent:#1d5a78;
+    --accent-ink:#12425a;
+    --accent-tint:#e9f3f6;
+    --sand:#fbf3e1;
+    --sand-ink:#7a5312;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.8;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .page{max-width:1000px;margin:0 auto;padding:28px 24px 48px}
+
+  /* ---------- 封面 ---------- */
+  .cover{
+    position:relative;overflow:hidden;border-radius:20px;
+    background:linear-gradient(135deg,#0f2a38 0%,#16465c 55%,#1d5a78 100%);
+    color:#f4f1e8;padding:52px 52px 62px;
+    box-shadow:0 18px 40px -24px rgba(15,42,56,.55);
+  }
+  .cover::after{
+    content:"";position:absolute;right:-120px;top:-130px;width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(244,214,155,.24),rgba(244,214,155,0) 70%);
+  }
+  .cover > *{position:relative;z-index:1}
+  .eyebrow{margin:0 0 18px;font-size:13px;letter-spacing:.26em;color:#ecc98a;font-weight:600}
+  .cover h1{
+    margin:0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(30px,4.4vw,46px);letter-spacing:.04em;line-height:1.28;color:#fffdf7;
+  }
+  .subtitle{margin:12px 0 0;font-size:16px;color:#d6e3e9;letter-spacing:.02em}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:28px;padding-top:20px;
+    border-top:1px solid rgba(244,241,232,.22);font-size:15px;color:#f4f1e8;
+  }
+  .meta div{display:flex;align-items:baseline;gap:10px}
+  .meta-label{font-size:12px;letter-spacing:.18em;color:#ecc98a}
+  .data-note{margin:14px 0 0;font-size:13.5px;line-height:1.7;color:#c3d6de}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+    margin:-32px 26px 0;position:relative;z-index:2;
+  }
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px 14px;
+    box-shadow:0 10px 24px -18px rgba(18,48,63,.35);
+  }
+  .kpi b{
+    display:block;font-family:var(--serif);font-size:28px;line-height:1.15;font-weight:700;
+    color:var(--accent-ink);font-variant-numeric:tabular-nums;
+  }
+  .kpi span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+  /* ---------- 目录 ---------- */
+  .toc{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+    margin:24px 0 0;padding:9px 12px;
+    background:rgba(255,253,249,.72);border:1px solid var(--line);border-radius:999px;
+  }
+  .toc a{
+    text-decoration:none;color:var(--ink-2);font-size:14px;padding:6px 16px;border-radius:999px;
+    transition:background .18s ease,color .18s ease;
+  }
+  .toc a:hover{background:var(--accent-tint);color:var(--accent-ink)}
+
+  /* ---------- 章节 ---------- */
+  .section{margin-top:48px}
+  .sec-head{
+    display:flex;align-items:flex-start;gap:18px;
+    padding-bottom:14px;margin-bottom:22px;border-bottom:2px solid var(--ink);
+  }
+  .sec-num{
+    font-family:var(--serif);font-size:40px;line-height:1;font-weight:700;
+    color:var(--accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  }
+  .sec-head h2{margin:0;font-family:var(--serif);font-size:27px;line-height:1.3;letter-spacing:.02em}
+  .sec-sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
+  .lead{margin:0 0 20px;font-size:16.5px;color:var(--ink-2)}
+  .sub-h{
+    display:flex;align-items:center;gap:10px;margin:32px 0 12px;
+    font-family:var(--serif);font-size:18.5px;letter-spacing:.02em;
+  }
+  .sub-h::before{content:"";width:14px;height:2px;background:var(--accent);flex:none}
+  .note{margin:12px 0 0;font-size:13px;line-height:1.75;color:var(--muted)}
+
+  /* ---------- 口径卡片 ---------- */
+  .rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .rule{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .rule.primary{
+    grid-column:1/-1;
+    background:linear-gradient(180deg,#f3fafc 0%,#fffdf9 100%);border-color:#c7dbe3;
+  }
+  .rule-tag{font-size:11.5px;letter-spacing:.16em;color:var(--accent);font-weight:600}
+  .rule h3{margin:5px 0 6px;font-family:var(--serif);font-size:17px;letter-spacing:.02em}
+  .rule p{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+
+  /* ---------- 表格 ---------- */
+  .table-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;
+  }
+  table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:11px 16px;text-align:left;vertical-align:top;line-height:1.7}
+  thead th{
+    background:var(--accent-tint);color:var(--accent-ink);font-weight:600;
+    font-size:13.5px;letter-spacing:.04em;border-bottom:1px solid #cfe0e7;white-space:nowrap;
+  }
+  tbody th{font-weight:600;color:var(--ink);width:22%}
+  tbody td{border-top:1px solid var(--line);color:var(--ink-2)}
+  tbody tr:first-child th, tbody tr:first-child td{border-top:none}
+  tbody th small{display:block;margin-top:2px;font-size:12px;font-weight:400;line-height:1.55;color:var(--muted)}
+  tr.hl-row th, tr.hl-row td{background:var(--sand);color:#5c3f0d}
+  tr.hl-row b{color:#4a3208}
+  td b, th b{color:var(--ink);font-weight:700}
+  .tbl-foot{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.7;
+  }
+
+  /* ---------- 要点小卡 ---------- */
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .fact{background:#fbfaf4;border:1px dashed #d8d1c0;border-radius:12px;padding:13px 16px}
+  .fact span{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+  .fact p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+  .fact b{color:var(--ink);font-weight:700}
+
+  /* ---------- 四问 ---------- */
+  .qa{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 30px 28px;box-shadow:0 14px 30px -26px rgba(18,48,63,.4);
+  }
+  .qa + .qa{margin-top:18px}
+  .qa-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;
+    padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .qa-badge{
+    display:inline-flex;align-items:center;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:600;letter-spacing:.12em;padding:4px 12px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .qa-head h3{margin:0;font-family:var(--serif);font-size:21px;line-height:1.45;letter-spacing:.02em}
+  .qa-ref{flex-basis:100%;margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .qa-body p{margin:0 0 12px;font-size:15.5px;line-height:1.95;color:var(--ink-2);text-align:justify}
+  .qa-body p:last-child{margin-bottom:0}
+  .qa-body strong{color:var(--ink);font-weight:700}
+
+  /* ---------- 图 ---------- */
+  .figs{margin-top:22px;display:grid;gap:16px}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+  figure img{display:block;width:100%;height:auto;border-radius:6px}
+  figcaption{margin-top:10px;padding:0 4px;font-size:13px;line-height:1.68;color:var(--muted)}
+  figcaption b{color:var(--ink-2);font-weight:700;margin-right:8px}
+  .fig-note{margin:12px 0 0;font-size:13px;line-height:1.75;color:var(--muted)}
+
+  /* ---------- 表 A / 表 B ---------- */
+  .table-block{margin-top:26px}
+  .table-block:first-of-type{margin-top:0}
+  .table-title{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 10px;
+  }
+  .table-tag{
+    display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:3px 12px;
+    background:var(--ink);color:#fffdf7;font-size:12.5px;font-weight:600;letter-spacing:.12em;border-radius:6px;
+  }
+  .table-title h3{margin:0;font-family:var(--serif);font-size:20px;line-height:1.45;letter-spacing:.02em}
+  .table-title p{flex-basis:100%;margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+  .callout{
+    margin:12px 0 0;padding:13px 18px;border-left:3px solid var(--accent);
+    background:var(--accent-tint);border-radius:0 12px 12px 0;
+    font-size:14.5px;line-height:1.8;color:var(--accent-ink);
+  }
+  .callout b{font-weight:700;color:#0c3447}
+
+  /* ---------- 数据局限 ---------- */
+  .limits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .limit{
+    background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);
+    border-radius:14px;padding:18px 20px 20px;
+  }
+  .limit .no{font-family:var(--serif);font-size:12.5px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+  .limit h3{margin:6px 0 8px;font-family:var(--serif);font-size:17px;line-height:1.5}
+  .limit p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-2)}
+  .boundary{
+    margin-top:16px;padding:16px 20px;background:#fbf6ea;border:1px solid #eadfc6;border-radius:14px;
+    font-size:14.5px;line-height:1.85;color:#5a4416;
+  }
+  .boundary b{font-weight:700;color:#43310c}
+
+  /* ---------- 页脚 ---------- */
+  .foot{
+    margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:12.5px;line-height:1.95;color:var(--muted);
+  }
+  .foot p{margin:0}
+  .foot b{color:var(--ink-2);font-weight:600}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:780px){
+    .page{padding:16px 14px 32px}
+    .cover{padding:32px 24px 48px;border-radius:16px}
+    .kpis{grid-template-columns:repeat(2,1fr);margin:-26px 8px 0}
+    .rule-grid,.facts,.limits{grid-template-columns:1fr}
+    .rule.primary{grid-column:auto}
+    .qa{padding:20px 18px 22px;border-radius:14px}
+    .sec-head{gap:12px}
+    .sec-num{font-size:32px}
+    .sec-head h2{font-size:23px}
+    .toc{border-radius:18px}
+  }
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt;line-height:1.7}
+    .page{max-width:none;padding:0}
+    .cover{
+      background:#fff!important;color:#000;border:1px solid #333;border-radius:0;
+      box-shadow:none;padding:22px 24px;
+    }
+    .cover::after{display:none}
+    .eyebrow,.meta-label{color:#444}
+    .cover h1{color:#000}
+    .subtitle,.data-note,.meta{color:#222}
+    .meta{border-top-color:#999}
+    .kpis{margin:12px 0 0;box-shadow:none}
+    .kpi,.qa,.rule,.fact,.table-wrap,.boundary{box-shadow:none}
+    .toc{display:none}
+    .section{margin-top:26px}
+    .qa,figure,.rule,.table-wrap,.limit,.fact,.callout,.boundary{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= 封面 ================= -->
+  <header class="cover">
+    <p class="eyebrow">经济金融机器学习 · 个人综合作业</p>
+    <h1>第一题　企业经营分析</h1>
+    <p class="subtitle">2019—2024 年企业财务报告的清洗、指标计算与四个问题的回答</p>
+    <div class="meta">
+      <div><span class="meta-label">作　者</span><span>陈炫烨</span></div>
+      <div><span class="meta-label">学　号</span><span>23345004</span></div>
+      <div><span class="meta-label">主　题</span><span>企业经营分析 · 数据清洗与描述统计</span></div>
+    </div>
+    <p class="data-note">数据说明：2019—2024 年教学合成数据（4 份原始文件），金额单位统一为万元；全文数字均取自 Notebook 实际运行输出。</p>
+  </header>
+
+  <!-- ================= 指标条 ================= -->
+  <section class="kpis" aria-label="数据规模">
+    <div class="kpi"><b>5,025</b><span>条企业-年度记录</span></div>
+    <div class="kpi"><b>1,000</b><span>家企业</span></div>
+    <div class="kpi"><b>6</b><span>个年度（2019—2024）</span></div>
+    <div class="kpi"><b>4</b><span>个行业（信息业、制造业、商贸业、服务业）</span></div>
+  </section>
+
+  <!-- ================= 目录 ================= -->
+  <nav class="toc" aria-label="目录">
+    <a href="#sec-method">① 数据与口径</a>
+    <a href="#sec-answers">② 四个问题的回答</a>
+    <a href="#sec-tables">③ 两张简表</a>
+    <a href="#sec-limits">④ 数据局限</a>
+  </nav>
+
+  <main>
+
+    <!-- ================= 01 数据与口径 ================= -->
+    <section class="section" id="sec-method">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>数据与口径</h2>
+          <p class="sec-sub">四份原始表只读；缺失不填补；金额统一万元；去重与键检查；规则置空的口径</p>
+        </div>
+      </div>
+
+      <p class="lead">本报告使用四份原始表：企业登记表、企业年度属性表、第一批财务报告、第二批财务报告，分析对象为拼接去重并以企业编号、报告年度对齐后的「企业-年度」记录（5,025 条、1,000 家企业）。数据只读、规则先定，所有结果表另存于 <code>outputs/</code>，报告只引用这些已运行输出的结果。</p>
+
+      <div class="rule-grid">
+        <div class="rule primary">
+          <div class="rule-tag">口径 01</div>
+          <h3>原始文件只读，不覆盖、不回写</h3>
+          <p><code>data/</code> 下 4 份原始文件保持只读，不在原件上修改或新增列；文本整理、单位换算、连接与指标计算均在另存于 <code>outputs/</code> 的 <code>*_clean.csv</code> 与结果表上完成。四份课程数据仅留在本地，不上传仓库。</p>
+        </div>
+        <div class="rule">
+          <div class="rule-tag">口径 02</div>
+          <h3>缺失不填补，不删行</h3>
+          <p>空单元、空白文本以及 <code>--</code>、<code>NA</code>、<code>N/A</code>、<code>null</code> 一律按缺失处理，保留为空、不填补、不删行；行业缺失保留为空，不归并类别。亏损（净利润为负）、所有者权益为负、营业收入特别高的记录按题面保留，不构成删除或置缺的理由。</p>
+        </div>
+        <div class="rule">
+          <div class="rule-tag">口径 03</div>
+          <h3>金额统一为万元</h3>
+          <p>按 <code>amount_unit</code> 换算：元 ÷ 10,000、百万元 × 100、万元不变；<code>amount_unit</code> 缺失或无法确认的 4 条记录，五项金额（营业收入、净利润、资产、负债、所有者权益）全部记为缺失。最终 5,021 条标注为万元，4 条留空且金额缺失。</p>
+        </div>
+        <div class="rule">
+          <div class="rule-tag">口径 04</div>
+          <h3>去重与键</h3>
+          <p>两批财报先分别清洗、保留全部业务行；第 3 小题拼接（3,195 + 3,485 = 6,680 行）后按全部业务字段去重，删去 1,655 行副本，得 5,025 行、1,000 家企业。登记表 <code>firm_id</code> 唯一（998 条），企业年度表 <code>firm_id</code> + <code>report_year</code> 与 <code>report_id</code> 均唯一（5,025 条），属性表 <code>firm_id</code> + <code>report_year</code> 唯一（5,244 条）。</p>
+        </div>
+        <div class="rule">
+          <div class="rule-tag">口径 05</div>
+          <h3>规则置空（先取值范围，再会计恒等式）</h3>
+          <p>同一套规则处理不符合取值要求的记录：资产为负 6 条、员工数不合规 8 条（对应值置缺）；会计恒等式 |资产 − 负债 − 所有者权益| &gt; 0.03 万元的 4 条（三项置缺）；单位不明 4 条（五项金额置缺）。合计 22 条次，去重后涉及 21 条记录。</p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">处理流程与结果</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:20%">环节</th><th style="width:32%">输出文件（位于 outputs/）</th><th>行数与结果</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>原始四表</th><td><code>data/</code>（只读）</td><td>第一批财报 3,195 行、第二批财报 3,485 行；登记表 998 行；属性表 5,244 行</td></tr>
+            <tr><th>逐表清洗</th><td><code>registry_clean.csv</code>、<code>profile_clean.csv</code>、<code>batch1_clean.csv</code>、<code>batch2_clean.csv</code></td><td>998 / 5,244 / 3,195 / 3,485 行；金额统一万元；缺失与异常按规则保留或置空</td></tr>
+            <tr><th>拼接去重</th><td><code>financial_clean.csv</code></td><td>6,680 − 1,655 = 5,025 行；1,000 家企业；<code>report_id</code> 与 <code>firm_id</code> + <code>report_year</code> 均唯一</td></tr>
+            <tr><th>连接登记信息</th><td>—（中间表）</td><td>5,025 行不变；11 条未匹配登记信息（0.22%，仅 E000081、E000559 两家企业）</td></tr>
+            <tr><th>连接年度属性</th><td><code>firm_year.csv</code></td><td>5,025 行 × 17 列；58 条未匹配年度属性（1.15%）</td></tr>
+            <tr><th>计算经营指标</th><td><code>firm_year_metrics.csv</code></td><td>5,025 行 × 13 列；新增利润率、资产负债率、人均营业收入、营业收入同比增长率四项指标</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">四项经营指标的计算口径</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:18%">指标</th><th style="width:34%">计算式</th><th>有效条件与有效记录数（分母 5,025 条）</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>利润率</th><td>净利润 ÷ 营业收入</td><td>营业收入 &gt; 0；有效 4,707 条（缺失 318 条）</td></tr>
+            <tr><th>资产负债率</th><td>负债 ÷ 资产</td><td>资产 &gt; 0；有效 4,960 条（缺失 65 条）</td></tr>
+            <tr><th>人均营业收入</th><td>营业收入 ÷ 员工数</td><td>员工数 &gt; 0；有效 4,799 条（缺失 226 条）</td></tr>
+            <tr><th>营业收入同比增长率</th><td>本年营业收入 ÷ 上年营业收入 − 1</td><td>按同企业 <code>report_year</code> − 1 精确键匹配，且上年营业收入 &gt; 0；有效 3,572 条（缺失 1,453 条，2019 年为基期无同比）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">注：指标只在分母有效且大于 0 时计算，否则记为缺失，不填补。正文所称「表 1-1」至「表 4-5」均指 Notebook 第 7 小题整理的结果表，「图 1」至「图 5」指本报告所嵌图表。</p>
+    </section>
+
+    <!-- ================= 02 四个问题的回答 ================= -->
+    <section class="section" id="sec-answers">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>四个问题的回答</h2>
+          <p class="sec-sub">文字与 Notebook 第 7 小题作答区一致；所引数字均来自已运行输出，只陈述差异、权重与样本构成，不作因果解释</p>
+        </div>
+      </div>
+
+      <!-- 问题 1 -->
+      <article class="qa">
+        <div class="qa-head">
+          <span class="qa-badge">问题 1</span>
+          <h3>经营表现：营业收入重尾、利润率主体集中</h3>
+          <p class="qa-ref">依据 Notebook 表 1-1—表 1-4；本报告图 1—图 4（2019—2024 年六年合并的有效记录）。</p>
+        </div>
+        <div class="qa-body"><p>营业收入呈强右偏、重尾分布：4,858 条有效记录均值 6,662.03 万元，中位数 3,589.03 万元，均值是中位数的 1.86 倍；标准差 19,063.66 万元已超过均值，偏度 21.23、峰度 549.54，最大 595,413.00 万元（E000002，2022 年）。中间 50% 的记录落在 1,861.18—7,213.08 万元之间，按 IQR 判据的 320 个离群点（6.59%）全部在高端，另有 46 条（0.95%）营业收入为 0（非缺失，保留在样本内）。少数大企业把均值显著抬高，描述「典型企业」应看中位数（3,589.03 万元）而不是均值（6,662.03 万元）。</p>
+        <p>利润率主体集中、右偏且厚尾，但程度远弱于营业收入：4,707 条有效记录均值 0.0825（8.25%）与中位数 0.0806（8.06%）接近，均值仅为中位数的 1.02 倍；Q1—Q3 为 −2.70%—18.80%，标准差 0.1698，偏度 1.83、峰度 25.41，最小 −52.83%（E000346，2020 年）、最大 250.00%；IQR 离群点 28 个（低端 11、高端 17）。亏损记录 1,429 条，占 30.36%，涉及 771 家企业，各年亏损占比稳定在 28.44%—32.70%。高利润率一端尤需警惕：2022 年有 3 条利润率恰好为 250% 的记录（E000021—E000023，净利润 19,451.85、5,138.70、42,273.85 万元，均高于各自营业收入，疑似上限截断），把该年标准差从 0.1578 抬到 0.2158，明显高于其余五年的 0.1534—0.1682。</p></div>
+        <div class="figs">
+          <figure>
+            <img src="assets/revenue_hist.png" alt="2019—2024 年营业收入分布直方图，有效记录 4,858 条，横轴截至 P99 为 49,504.74 万元，49 条更大值未画入">
+            <figcaption><b>图 1</b>2019—2024 年营业收入分布直方图（有效记录 n=4,858；横轴截至 P99 = 49,504.74 万元，49 条更大值未画入；红色虚线为均值 6,662.03 万元，绿色实线为中位数 3,589.03 万元）。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/revenue_box.png" alt="2019—2024 年营业收入箱形图，有效记录 4,858 条，IQR 离群点 320 个">
+            <figcaption><b>图 2</b>2019—2024 年营业收入箱形图（有效记录 n=4,858，IQR 离群点 320 个；Q1 = 1,861.18、中位数 = 3,589.03、Q3 = 7,213.08 万元）。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/profit_margin_hist.png" alt="2019—2024 年利润率分布直方图，有效记录 4,707 条，横轴截至 P99 为 0.4447，48 条更大值未画入">
+            <figcaption><b>图 3</b>2019—2024 年利润率分布直方图（有效记录 n=4,707；横轴截至 P99 = 0.4447，48 条更大值未画入；红色虚线为均值 0.0825，绿色实线为中位数 0.0806）。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/profit_margin_box.png" alt="2019—2024 年利润率箱形图，有效记录 4,707 条，IQR 离群点 28 个">
+            <figcaption><b>图 4</b>2019—2024 年利润率箱形图（有效记录 n=4,707，IQR 离群点 28 个；Q1 = −0.0270、中位数 = 0.0806、Q3 = 0.1880）。</figcaption>
+          </figure>
+        </div>
+        <p class="fig-note">口径：图 1、图 2 的分母为营业收入非缺失的 4,858 条企业-年度记录；图 3、图 4 的分母为利润率非缺失的 4,707 条企业-年度记录（均为 2019—2024 年六年合并）。利润率为小数，0.0825 即 8.25%。</p>
+      </article>
+
+      <!-- 问题 2 -->
+      <article class="qa">
+        <div class="qa-head">
+          <span class="qa-badge">问题 2</span>
+          <h3>指标算法：2020 年制造业两种行业利润率</h3>
+          <p class="qa-ref">依据 Notebook 表 2-1—表 2-4；同一批 178 家企业分别按等权与营业收入加权计算，另见本报告表 A。</p>
+        </div>
+        <div class="qa-body"><p>以 2020 年制造业 178 家企业为例：算术平均利润率 7.5067%，汇总比率利润率 11.8014%（净利润合计 111,003.42 ÷ 营业收入合计 940,593.58 万元），后者高出 4.2947 个百分点，约为算术平均的 1.57 倍；组内利润率中位数 7.5818%，与算术平均接近。两种算法用的是同一批企业，差别全在权重：算术平均每家 1/178 等权，汇总比率按营业收入加权。E000157 一家占组内营收 8.29%（等权重 0.5618% 的 14.8 倍）、利润率 32.4804%，单独贡献两种算法差额的 44.93%；贡献前三名（E000157、E000913、E000653）合计 65.20%，营收前 10 家企业占组内营收 29.89%。剔除 E000157 后，汇总比率降至 9.9326%（−1.87 个百分点），算术平均仅降至 7.3656%（−0.14 个百分点），可见高营收、高利润率的大企业是把汇总比率抬上去的主因。反过来，67 家亏损企业按家数占 37.64% 的等权份额、营收却只占组内 27.48%，等权放大了它们的拖累。因此「行业整体盈不盈利」应看汇总比率，「典型企业盈不盈利」应看算术平均或中位数（7.58%），两者回答的不是同一个问题。</p></div>
+      </article>
+
+      <!-- 问题 3 -->
+      <article class="qa">
+        <div class="qa-head">
+          <span class="qa-badge">问题 3</span>
+          <h3>样本范围：2020→2021 全样本与平衡样本</h3>
+          <p class="qa-ref">依据 Notebook 表 3-1—表 3-4；本报告表 B 与图 5。</p>
+        </div>
+        <div class="qa-body"><p>全样本口径 2020 年 756 家、均值 6,345.81 万元，2021 年 792 家、均值 6,330.95 万元，差额 <strong>−14.86 万元</strong>（−0.23%），呈下降；平衡样本口径为两年营收均有值的 687 家，均值 6,353.99→6,577.86 万元，差额 <strong>+223.88 万元</strong>（+3.52%），呈上升。两种口径相差 238.74 万元、方向相反。原因在于全样本混入了样本进出：只在 2020 年有值的 69 家当年均值 6,264.40 万元，比留守企业低 89.59 万元，纳入后把 2020 年全样本基期压低 8.18 万元；只在 2021 年有值的 105 家均值仅 4,715.40 万元，比留守企业低 1,862.46 万元，把 2021 年全样本均值拉低 246.92 万元。一低一更低的叠加，把平衡样本的 +223.88 万元翻成全样本的 −14.86 万元。五对相邻年份中只有 2020→2021 这一对方向翻转，其余四对同向但幅度不同（差额之差 2021→2022 为 −163.66 万元、2023→2024 为 +53.86 万元等），说明全样本口径不只可能改变方向，平时也在改变幅度。比较年度变化应报告平衡样本，或同时报告两种口径与样本数；全样本差额不能直接读成「同一批企业」的增长。</p></div>
+        <div class="figs">
+          <figure>
+            <img src="assets/mean_revenue_diff.png" alt="2019 至 2024 年五对相邻年份平均营业收入差额折线图，全样本与平衡样本两条折线">
+            <figcaption><b>图 5</b>相邻年份平均营业收入差额（本年均值 − 上年均值，万元）：全样本（各年营业收入非缺失的全部企业）与平衡样本（两年营业收入均有值的共同企业）对比，共五对相邻年份；纵轴为 0 处画有水平参考线。</figcaption>
+          </figure>
+        </div>
+        <p class="fig-note">口径：折线图各点之差等于「本年该口径平均营业收入 − 上年该口径平均营业收入」，单位为万元；全样本与平衡样本各年纳入的企业不同，企业数见本报告表 B 及 Notebook 表 3-3。</p>
+      </article>
+
+      <!-- 问题 4 -->
+      <article class="qa">
+        <div class="qa-head">
+          <span class="qa-badge">问题 4</span>
+          <h3>数据局限：现有资料不能支持哪些判断</h3>
+          <p class="qa-ref">依据 Notebook 表 4-1—表 4-5；缺失统计与抽查原始记录均来自实际运行输出。</p>
+        </div>
+        <div class="qa-body"><p>第一，缺失会影响结论，且缺失并非随机。六年 5,025 条企业-年度记录、1,000 家企业中，营业收入缺 167 条（3.32%）、净利润缺 116 条（2.31%）、行业缺 182 条（3.62%，其中 58 条未匹配年度属性、124 条已匹配但属性表行业为空）、未匹配登记信息 11 条（0.22%，仅 E000081、E000559 两家企业）。资产缺失 14 条、员工数缺失 8 条，两类重合 1 条（E000250-2020），去重后 21 条记录来自清洗阶段的规则置空（单位不明 4 条、会计恒等式异常 4 条、资产为负 6 条、员工数不合规 8 条，共 22 条次），属于记录质量问题而非随机丢失；由此营业收入同比增长仅 3,572 条有效（缺 1,453 条），全样本均值、利润率与同比的比较都可能因而有偏，按均值填补或直接删行都会引入新的偏差。</p>
+        <p>第二，不能做因果或显著性判断。现有资料只有营业收入、净利润、资产、负债、所有者权益、员工数六项年度财务数据和行业、区县、企业类型等登记属性，没有成本费用明细、现金流、销量与价格、股权结构等变量；分析只做了描述统计与组间对比，未做显著性检验，也没有政策冲击、对照组这类因果识别设计，无法说明 2020 年制造业两种利润率为何相差 4.29 个百分点、差异是否显著，更不能说某个行业「更赚钱」。</p>
+        <p>第三，不能外推。数据只有 5,025 条记录、1,000 家企业、2019—2024 年 6 年、4 个行业（信息业、制造业、商贸业、服务业），且为教学用合成数据；抽查与质量核查中还见到 E000346 亏损 52.83% 仍按规则保留、E000021—E000023 利润率 250% 且净利润高于营业收入、E000002 营业收入 595,413.00 万元为资产 7,619.87 万元的 78.14 倍等极端值，只能用于方法演练，不能当作真实市场或宏观判断的依据。</p></div>
+      </article>
+    </section>
+
+    <!-- ================= 03 两张简表 ================= -->
+    <section class="section" id="sec-tables">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>两张简表</h2>
+          <p class="sec-sub">表 A：2020 年制造业两种利润率算法对比；表 B：2020→2021 两种样本范围对比</p>
+        </div>
+      </div>
+
+      <!-- 表 A -->
+      <div class="table-block">
+        <div class="table-title">
+          <span class="table-tag">表 A</span>
+          <h3>2020 年制造业两种行业利润率算法对比（178 家企业，同一批企业）</h3>
+          <p>两种算法的样本完全相同，差别只在权重：算术平均每家等权，汇总比率按营业收入加权。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%">对比项</th>
+                <th style="width:40%">算术平均利润率</th>
+                <th>汇总比率利润率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>权重方式</th>
+                <td>各企业利润率简单平均，每家企业权重 1/178（等权）</td>
+                <td>组内净利润合计 ÷ 营业收入合计，按营业收入加权</td>
+              </tr>
+              <tr>
+                <th>结果</th>
+                <td><b>7.5067%</b></td>
+                <td><b>11.8014%</b></td>
+              </tr>
+              <tr>
+                <th>计算式</th>
+                <td>178 家企业利润率的算术平均</td>
+                <td>净利润合计 111,003.42 万元 ÷ 营业收入合计 940,593.58 万元</td>
+              </tr>
+              <tr class="hl-row">
+                <th>差额</th>
+                <td colspan="2">汇总比率 − 算术平均 = <b>+4.2947 个百分点</b>（约为算术平均的 1.57 倍），不是同一问题的两种等价答案</td>
+              </tr>
+              <tr>
+                <th>剔除 E000157 后</th>
+                <td>7.3656%（较全组 −0.14 个百分点）</td>
+                <td>9.9326%（较全组 −1.87 个百分点）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <span>企业数与中位数</span>
+            <p>两种算法均为 <b>178 家</b>企业；组内利润率中位数 <b>7.5818%</b>，与算术平均 7.5067% 接近。</p>
+          </div>
+          <div class="fact">
+            <span>影响最大的企业</span>
+            <p><b>E000157</b>：占组内营业收入 <b>8.29%</b>（等权重 0.5618% 的 14.8 倍），利润率 <b>32.4804%</b>，单独贡献两种算法差额的 <b>44.93%</b>。</p>
+          </div>
+          <div class="fact">
+            <span>贡献集中度</span>
+            <p>贡献前三名（E000157、E000913、E000653）合计 <b>65.20%</b>；营业收入前 10 家企业占组内营业收入 <b>29.89%</b>。</p>
+          </div>
+          <div class="fact">
+            <span>亏损企业</span>
+            <p><b>67 家</b>亏损企业按家数占 37.64% 的等权份额，营业收入却只占组内 <b>27.48%</b>，等权放大了其拖累。</p>
+          </div>
+        </div>
+        <div class="tbl-foot">
+          <span>数字来源：Notebook 第 7 小题表 2-1—表 2-4（2020 年制造业，n=178）。</span>
+          <span>说明：本表只呈现权重差异，不作因果解释。</span>
+        </div>
+      </div>
+
+      <!-- 表 B -->
+      <div class="table-block">
+        <div class="table-title">
+          <span class="table-tag">表 B</span>
+          <h3>2020→2021 年平均营业收入：全样本与平衡样本对比</h3>
+          <p>单位：万元。全样本 = 各年营业收入非缺失的全部企业；平衡样本 = 两年营业收入均有值的共同企业。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%">口径</th>
+                <th>2020 企业数</th>
+                <th>2021 企业数</th>
+                <th>2020 均值（万元）</th>
+                <th>2021 均值（万元）</th>
+                <th>差额（万元）</th>
+                <th>变化率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>全样本<small>各年营业收入非缺失的全部企业</small></th>
+                <td>756</td>
+                <td>792</td>
+                <td>6,345.81</td>
+                <td>6,330.95</td>
+                <td><b>−14.86</b></td>
+                <td>−0.23%</td>
+              </tr>
+              <tr>
+                <th>平衡样本<small>两年营业收入均有值的共同企业</small></th>
+                <td>687</td>
+                <td>687</td>
+                <td>6,353.99</td>
+                <td>6,577.86</td>
+                <td><b>+223.88</b></td>
+                <td>+3.52%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">两种口径的差额相差 <b>238.74 万元</b>，且方向相反：全样本 <b>−14.86 万元</b>（下降），平衡样本 <b>+223.88 万元</b>（上升）。差额 = 本年该口径均值 − 上年该口径均值。</div>
+        <div class="facts">
+          <div class="fact">
+            <span>仅 2020 年有值（2021 年营业收入缺失）</span>
+            <p><b>69 家</b>，2020 年均值 <b>6,264.40 万元</b>，低于留守企业的 6,353.99 万元，把 2020 年全样本基期压低 8.18 万元。</p>
+          </div>
+          <div class="fact">
+            <span>仅 2021 年有值（2020 年营业收入缺失）</span>
+            <p><b>105 家</b>，2021 年均值仅 <b>4,715.40 万元</b>，比留守企业低 1,862.46 万元。</p>
+          </div>
+          <div class="fact">
+            <span>新进入企业对全样本均值的拉低量</span>
+            <p>105 家企业使 2021 年全样本均值比平衡样本低 <b>246.92 万元</b>。</p>
+          </div>
+          <div class="fact">
+            <span>五对相邻年份的整体情况</span>
+            <p>只有 2020→2021 方向翻转；其余四对同向但幅度不同（差额之差 2021→2022 为 −163.66 万元、2023→2024 为 +53.86 万元等）。</p>
+          </div>
+        </div>
+        <div class="tbl-foot">
+          <span>数字来源：Notebook 第 7 小题表 3-1—表 3-4；五对相邻年份汇总见 Notebook 表 3-3、本报告图 5。</span>
+          <span>说明：差异来自样本构成变化，全样本差额不能直接读成「同一批企业」的增长。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 数据局限 ================= -->
+    <section class="section" id="sec-limits">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>数据局限</h2>
+          <p class="sec-sub">对应问题 4：现有资料不能支持的三类判断（摘要，完整表述见问题 4）</p>
+        </div>
+      </div>
+
+      <div class="limits">
+        <div class="limit">
+          <div class="no">不能 01</div>
+          <h3>在缺失存在的情况下作无偏比较</h3>
+          <p>缺失并非随机：营业收入缺 167 条（3.32%）、净利润缺 116 条（2.31%）、行业缺 182 条（3.62%），清洗规则置空 22 条次、去重后 21 条记录，营业收入同比仅 3,572 条有效（缺 1,453 条）。按均值填补或直接删行都会引入新的偏差。</p>
+        </div>
+        <div class="limit">
+          <div class="no">不能 02</div>
+          <h3>做因果或显著性判断</h3>
+          <p>只有营业收入、净利润、资产、负债、所有者权益、员工数六项年度财务数据与行业、区县、企业类型等登记属性，没有成本费用明细、现金流、销量与价格、股权结构；只做描述统计与组间对比，未做显著性检验，也没有政策冲击、对照组等因果识别设计。</p>
+        </div>
+        <div class="limit">
+          <div class="no">不能 03</div>
+          <h3>外推到真实市场或宏观</h3>
+          <p>仅 5,025 条记录、1,000 家企业、2019—2024 年 6 年、4 个行业，且为教学用合成数据；E000021—E000023 利润率 250% 且净利润高于营业收入、E000002 营业收入为资产的 78.14 倍等极端值仍在样本内，只能用于方法演练。</p>
+        </div>
+      </div>
+
+      <div class="boundary">
+        <b>使用边界：</b>因此本报告只陈述分布特征、权重差异与样本构成差异——如「汇总比率高于算术平均 4.2947 个百分点」「全样本 −14.86 万元 vs 平衡样本 +223.88 万元」——不把任何组间或年度差异读成因果，也不据此判断某个行业「更赚钱」或宏观经济走势；涉及缺失的结论均应连同口径与样本数一并阅读。
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="foot">
+    <p><b>经济金融机器学习 · 个人综合作业　第一题　企业经营分析</b>　|　陈炫烨　23345004</p>
+    <p>本报告为手写 HTML/CSS 的独立页面（非 Notebook 直接导出），不依赖任何外部链接与资源；图表与数字来自 <code>第一题-企业经营分析.ipynb</code> 的实际运行输出，5 张图存于 <code>reports/assets/</code> 并以相对路径引用。数据原件（<code>data/</code>）仅本地只读保存。</p>
+  </footer>
+
+</div>
+</body>
+</html>
