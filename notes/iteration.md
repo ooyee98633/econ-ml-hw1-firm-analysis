@@ -115,3 +115,8 @@
 - 同一个分位数不能在代码里用默认 nearest、在图注里用 linear：`save_hist` 的 P99 用了 linear，而 `print` 的 P90/P95/P99 漏写 `interpolation`，导致同一格出现两套口径（P99 49,480.32 vs 49,504.74）。凡打印分位数一律显式传 `interpolation="linear"`。
 - 作答区引用的舍入值要与 polars 表格显示一致（Q1 1,861.18 不是四舍五入的 1,861.19）。
 - 极端值表述在作答区与代码格保持一致（3 条 250%、剔除后 0.1578），并注明其余五年范围。
+
+## 全量重跑检查（2026-12-26）
+
+- 用 venv 的 `jupyter` 启动时，子命令 `jupyter-nbconvert` 不在 venv 而落到 anaconda，内核 `python3` 的 `argv: ["python", ...]` 会按 PATH 解析成缺 polars 的解释器，直接 `ModuleNotFoundError: No module named 'polars'`；解决办法是给 `python3` 内核配绝对路径 `argv`（`JUPYTER_PATH=/tmp/py3_kernel`），仍以 `--ExecutePreprocessor.kernel_name=python3` 执行。
+- 重启内核全量重跑不会改变图（5 张 PNG md5 一致），唯一会变的是 stderr 警告里的 kernel PID 临时路径；核对重跑结果时可忽略该噪声，其余任何输出变化才值得追查。

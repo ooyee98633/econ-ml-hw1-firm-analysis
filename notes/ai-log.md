@@ -159,3 +159,9 @@ AI 交互记录：按时间顺序保存与 AI 的提问、关键回答和采纳/
 - 用户指令：① `q1-distribution-code` 的 P90/P95/P99 改用 `interpolation="linear"` 重跑（应为 12,263.03 / 17,955.09 / 49,504.74），与直方图图注（`save_hist` 已用 linear 的 P99）一致；② `q1-distribution-response` 同步：P 值换为上述值、Q1 统一写 1,861.18、最高利润率句改为「2022 年有 3 条 250%（E000021—E000023，净利润均高于营业收入）使该年标准差升至 0.2158，剔除后为 0.1578，其余五年 0.1534—0.1682」。
 - 修改：`q1-distribution-code` 第 61 行 `rev_s.quantile(0.90/0.95/0.99)` 显式加 `interpolation="linear"`；`q1-distribution-response` 三处文本替换（1,861.19→1,861.18；12,258.24/17,954.57→12,263.03/17,955.09；极端值句）。
 - 重跑：Notebook 全本执行无报错；`q1-distribution-code` 输出仅 stream 第 61 行变为 `12263.03 17955.09 49504.74`，直方图/箱形图 PNG 与图注（49 条、48 条未画入）不变；`q1-financial-2-code` 仍只有 stderr 临时路径 PID 变化，已还原其输出。最终改动仅 `q1-distribution-code` 与 `q1-distribution-response` 两格。
+
+## 2026-12-26 第 7 小题第二步　重启内核全量重跑检查
+
+- 从 `第一题/` 用 `/Users/xuanxuan/Desktop/经济金融机器学习/.venv/bin/jupyter nbconvert --to notebook --execute --inplace`（内核 `python3`，绑定 venv 解释器；临时内核目录 `/tmp/py3_kernel` 以免缺省 PATH 落到 anaconda 的 python）重启内核顺序执行整个 Notebook。
+- 结果：15 个代码格，执行序号 1—15 连续，0 个报错；每格均有输出（无空格）；内嵌 image/png 5 张（`q1-distribution-code` 4 张 + `q1-sample-comparison-code` 1 张），`outputs/` 下 5 张 PNG 重写后 md5 与重跑前一致（图逐字节相同）。
+- 与重跑前对比：仅 `q1-financial-2-code` 输出中 2 条 stderr 的 DeprecationWarning 临时路径 PID 变化（35964→15588）；其余 14 格源码与输出、所有 markdown 未变；`q1-report-code` 的表 1-1—4-5 与断言全部照常通过。
