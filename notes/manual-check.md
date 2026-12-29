@@ -191,3 +191,10 @@
 
 本人已打开 reports/report.html 逐段阅读，核对表 A（7.5067% / 11.8014% / +4.2947 个百分点）与表 B（−14.86 / +223.88 万元）与 Notebook 第 7 小题输出一致；此处为本人核对记录。（陈炫烨，2026-12-26）
 
+
+## 收尾终检（2026-12-29）
+
+- `git ls-files data/` = 0（`data/` 被 `.gitignore` 第 2 行忽略）；28 个已跟踪文件中无 `data/` 路径。
+- `reports/report.html` 与 `reports/assets/` 5 张图均 `git ls-files --error-unmatch` 通过；报告内图片路径均为相对 `assets/…`，无外链。
+- Notebook：15 个代码格 `execution_count` 1—15 连续、error 输出 0、无空输出格、内嵌 `image/png` 5 张（4+1）。
+- 结论：四项终检全部通过，README 已无「计划」字样，可提交。
